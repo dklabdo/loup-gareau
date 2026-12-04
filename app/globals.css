@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cinzel", Georgia, "Times New Roman", serif;
+
+  --animate-fade-in: fade-in 0.35s ease-out both;
+  --animate-fade-up: fade-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-toast-in: toast-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-step-next: step-next 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-step-prev: step-prev 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-glow: glow 3.5s ease-in-out infinite;
+  --animate-pulse-red: pulse-red 1s ease-in-out infinite;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes toast-in {
+    from { opacity: 0; transform: translateY(12px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes step-next {
+    from { opacity: 0; transform: translateX(40px) scale(0.97); filter: blur(6px); }
+    to { opacity: 1; transform: translateX(0) scale(1); filter: blur(0); }
+  }
+  @keyframes step-prev {
+    from { opacity: 0; transform: translateX(-40px) scale(0.97); filter: blur(6px); }
+    to { opacity: 1; transform: translateX(0) scale(1); filter: blur(0); }
+  }
+  @keyframes glow {
+    0%, 100% { opacity: 0.45; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.08); }
+  }
+  @keyframes pulse-red {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply min-h-dvh bg-zinc-950 font-sans text-zinc-100 antialiased;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgb(127 29 29 / 0.18), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 100% 100%, rgb(76 29 149 / 0.12), transparent 60%);
+    background-attachment: fixed;
+  }
+  ::selection {
+    @apply bg-red-900/60 text-white;
+  }
+  select option {
+    @apply bg-zinc-900 text-zinc-100;
+  }
+}
+
+/* Animations des dialogues Radix */
+.dialog-overlay[data-state="open"] { animation: fade-in 0.2s ease-out; }
+.dialog-overlay[data-state="closed"] { animation: fade-in 0.15s ease-in reverse; }
+.dialog-content[data-state="open"] { animation: dialog-in 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes dialog-in {
+  from { opacity: 0; transform: translate(-50%, -48%) scale(0.96); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+/* Barre de défilement discrète */
+* { scrollbar-width: thin; scrollbar-color: rgb(63 63 70) transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
