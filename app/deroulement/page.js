@@ -18,7 +18,7 @@ import { buildNightSteps } from "@/lib/game-logic";
 export default function DeroulementPage() {
   const { state, actions } = useGame();
   const toast = useToast();
-  const { players, roles, assignments, night, history, distributionValidated } = state;
+  const { players, roles, assignments, night, history, notes, distributionValidated } = state;
   const [hideNames, setHideNames] = useState(false);
   const [direction, setDirection] = useState("next");
 
@@ -190,6 +190,15 @@ export default function DeroulementPage() {
               direction={direction}
               hideNames={hideNames}
               onReveal={() => hideNames && setHideNames(false)}
+              note={(notes[night.number] || {})[steps[index].key] || ""}
+              onNoteChange={(text) => actions.setNote(steps[index].key, text)}
+              previousNotes={history
+                .filter((h) => h.night < night.number)
+                .sort((a, b) => a.night - b.night)
+                .flatMap((h) => {
+                  const s = h.steps?.find((x) => x.key === steps[index].key);
+                  return s?.note ? [{ night: h.night, text: s.note }] : [];
+                })}
             />
           )}
         </div>
@@ -206,7 +215,7 @@ export default function DeroulementPage() {
       </div>
       <p className="mt-3 hidden text-center text-xs text-zinc-600 md:block">Astuce : flèches ← → du clavier</p>
 
-      <NightHistory history={history} />
+      <NightHistory history={history} defaultOpen={night.number > 1} />
     </div>
   );
 }

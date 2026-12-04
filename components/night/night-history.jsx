@@ -5,8 +5,8 @@ import { ChevronDown, History } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
-export function NightHistory({ history }) {
-  const [open, setOpen] = useState(false);
+export function NightHistory({ history, defaultOpen = false }) {
+  const [open, setOpen] = useState(defaultOpen);
   if (!history.length) return null;
   const sorted = [...history].sort((a, b) => b.night - a.night);
 
@@ -33,6 +33,7 @@ export function NightHistory({ history }) {
                   {h.steps.map((s, i) => (
                     <li key={i} className="rounded-lg bg-zinc-900 px-2 py-1 text-xs text-zinc-400">
                       <span className="text-zinc-200">{s.name}</span> · {s.players?.join(", ")}
+                      {s.note && <p className="mt-1 whitespace-pre-wrap text-amber-200/80">📝 {s.note}</p>}
                     </li>
                   ))}
                 </ul>

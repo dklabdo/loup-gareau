@@ -65,6 +65,9 @@ export function GameProvider({ children }) {
         dispatch({ type: "RENAME_PLAYER", id, name });
         return OK;
       },
+      toggleEliminated(id) {
+        dispatch({ type: "TOGGLE_ELIMINATED", id });
+      },
       removePlayer(id) {
         dispatch({ type: "REMOVE_PLAYER", id });
         return OK;
@@ -137,6 +140,9 @@ export function GameProvider({ children }) {
       goToStep(stepIndex) {
         dispatch({ type: "NIGHT_GOTO", stepIndex });
       },
+      setNote(stepKey, text) {
+        dispatch({ type: "SET_NOTE", night: get().night.number, stepKey, text });
+      },
       restartNight() {
         dispatch({ type: "NIGHT_RESTART" });
       },
@@ -148,6 +154,8 @@ export function GameProvider({ children }) {
             night: s.night.number,
             endedAt: Date.now(),
             steps: steps.map((st) => ({
+              key: st.key,
+              note: (s.notes[s.night.number] || {})[st.key] || "",
               name: st.name,
               players: st.groups.flatMap((g) => g.players.map((p) => p.name)),
             })),

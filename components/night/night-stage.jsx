@@ -16,7 +16,7 @@ const VARIANT_DOT = {
   "loup-simple": "bg-red-800",
 };
 
-export function NightStage({ step, direction, hideNames, onReveal }) {
+export function NightStage({ step, direction, hideNames, onReveal, note, onNoteChange, previousNotes = [] }) {
   const styles = TEAM_STYLES[step.team] || TEAM_STYLES.village;
   const Icon = getRoleIcon(step.key);
   const isWolves = step.key === "loups";
@@ -72,6 +72,30 @@ export function NightStage({ step, direction, hideNames, onReveal }) {
         <p className="mt-1.5 text-base leading-relaxed text-amber-50/90">
           {step.instruction || "Appelez ce rôle, laissez-le agir, puis demandez-lui de se rendormir."}
         </p>
+      </div>
+
+      {/* Notes de l'animateur */}
+      <div className="mt-3 w-full max-w-md text-left">
+        <label htmlFor="night-note" className="text-[11px] font-semibold uppercase tracking-widest text-zinc-500">
+          Notes
+        </label>
+        <textarea
+          id="night-note"
+          value={note}
+          onChange={(e) => onNoteChange(e.target.value)}
+          rows={3}
+          placeholder={`Notes pour ${step.name} (cible, choix, événement…)`}
+          className="mt-1.5 w-full resize-y rounded-2xl border border-zinc-800 bg-zinc-950/60 px-4 py-3 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-violet-500/60 focus:outline-none"
+        />
+        {previousNotes.length > 0 && (
+          <ul className="mt-2 space-y-1">
+            {previousNotes.map((n) => (
+              <li key={n.night} className="rounded-lg bg-zinc-900/70 px-3 py-1.5 text-xs text-zinc-400">
+                <span className="font-semibold text-zinc-300">Nuit {n.night} :</span> {n.text}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </div>
   );

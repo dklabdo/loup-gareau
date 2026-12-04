@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Pencil, Trash2, UserPlus, Users, X } from "lucide-react";
+import { Check, Pencil, Skull, Trash2, UserPlus, UserCheck, Users, X } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -76,7 +76,7 @@ function PlayerRow({ player, index, roleName }) {
   };
 
   return (
-    <li className="animate-fade-up group rounded-xl border border-transparent px-2 py-1.5 transition-colors hover:border-zinc-800 hover:bg-zinc-900/60">
+    <li className={`animate-fade-up group rounded-xl border border-transparent px-2 py-1.5 transition-colors hover:border-zinc-800 hover:bg-zinc-900/60 ${player.eliminated ? "opacity-60" : ""}`}>
       {editing ? (
         <div className="space-y-1">
           <div className="flex items-center gap-2">
@@ -106,13 +106,26 @@ function PlayerRow({ player, index, roleName }) {
           <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-zinc-800 font-mono text-xs text-zinc-400">
             {index + 1}
           </span>
-          <span className="min-w-0 flex-1 truncate font-medium text-zinc-100">{player.name}</span>
+          <span className={`min-w-0 flex-1 truncate font-medium text-zinc-100 ${player.eliminated ? "line-through" : ""}`}>{player.name}</span>
+          {player.eliminated && <Badge variant="red">Éliminé</Badge>}
           {roleName && (
             <Badge variant="violet" className="hidden sm:inline-flex">
               {roleName}
             </Badge>
           )}
           <div className="flex items-center gap-0.5 opacity-100 transition-opacity md:opacity-0 md:group-hover:opacity-100 md:focus-within:opacity-100">
+            <Button
+              size="icon-sm"
+              variant="ghost"
+              onClick={() => {
+                actions.toggleEliminated(player.id);
+                toast(player.eliminated ? `${player.name} est de retour.` : `${player.name} est éliminé.`);
+              }}
+              aria-label={player.eliminated ? `Réactiver ${player.name}` : `Désactiver ${player.name}`}
+              title={player.eliminated ? "Réactiver" : "Éliminer / désactiver"}
+            >
+              {player.eliminated ? <UserCheck /> : <Skull />}
+            </Button>
             <Button size="icon-sm" variant="ghost" onClick={() => setEditing(true)} aria-label={`Modifier ${player.name}`}>
               <Pencil />
             </Button>
